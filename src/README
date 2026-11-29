@@ -1,0 +1,10 @@
+Estructura del Proyecto:
+--src
+---main
+----java
+-----org.example.proyectoHotel
+------dataStorage: Administra los datos y las serializaciones para hacer gets, puts, post de la data.
+------domain: El core del proyecto, administra las clases, enumeraciones y excepciones
+------operations: Son las funciones del proyecto, toda funcion que cada usuario use debe de estar implementada aqui.
+------ui: Interfaz de Usuario de JavaFX, alojara controladores y navegadores, EXCEPTO archivo .fxml
+------launcher.exe
