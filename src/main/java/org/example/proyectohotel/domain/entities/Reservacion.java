@@ -9,6 +9,7 @@ public class Reservacion {
     private LocalDate checkOut;
     private int nochesReservadas;
     private Habitacion habitacion;
+    private Huesped huesped;
     public int getId() {return id;}
     public void setId(int id) {this.id = id;}
     public Hotel getHotel() {return hotel;}
@@ -21,4 +22,6 @@ public class Reservacion {
     public void setNochesReservadas(int nochesReservadas) {this.nochesReservadas = nochesReservadas;}
     public Habitacion getHabitacion() {return habitacion;}
     public void setHabitacion(Habitacion habitacion) {this.habitacion = habitacion;}
+    public Huesped getHuesped() {return huesped;}
+    public void setHuesped(Huesped huesped) {this.huesped = huesped;}
 }

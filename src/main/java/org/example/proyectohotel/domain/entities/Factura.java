@@ -6,8 +6,8 @@ public class Factura {
     private int id;
     private String cliente;
     private String rtn;
-    private String checkIn;
-    private String checkOut;
+    private LocalDate checkIn;
+    private LocalDate checkOut;
     private int totalNoches;
     private double multas;
     private double precioNoche;
@@ -21,10 +21,10 @@ public class Factura {
     public void setCliente(String cliente) {this.cliente = cliente;}
     public String getRtn() {return rtn;}
     public void setRtn(String rtn) {this.rtn = rtn;}
-    public String getCheckIn() {return checkIn;}
-    public void setCheckIn(String checkIn) {this.checkIn = checkIn;}
-    public String getCheckOut() {return checkOut;}
-    public void setCheckOut(String checkOut) {this.checkOut = checkOut;}
+    public LocalDate getCheckIn() {return checkIn;}
+    public void setCheckIn(LocalDate checkIn) {this.checkIn = checkIn;}
+    public LocalDate getCheckOut() {return checkOut;}
+    public void setCheckOut(LocalDate checkOut) {this.checkOut = checkOut;}
     public int getTotalNoches() {return totalNoches;}
     public void setTotalNoches(int totalNoches) {this.totalNoches = totalNoches;}
     public double getMultas() {return multas;}
@@ -39,4 +39,16 @@ public class Factura {
     public void setImpuestos(double impuestos) {this.impuestos = impuestos;}
     public double getTotal() {return total;}
     public void setTotal(double total) {this.total = total;}
+    public double calcularSubtotal() {
+        subTotal = precioNoche * totalNoches;
+        return subTotal;
+    }
+    public double calcularImpuestos() {
+        impuestos = subTotal * 0.15;
+        return impuestos;
+    }
+    public double calcularTotal() {
+        total = subTotal + impuestos + multas - descuentos;
+        return total;
+    }
 }

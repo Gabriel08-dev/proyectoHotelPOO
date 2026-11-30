@@ -13,6 +13,7 @@ public class Estadia {
     private int totalNoches;
     private boolean excedioReserva;
     private Huesped huesped;
+    private Reservacion reserva;
     double multas;
     public int getId() {return id;}
     public void setId(int id) {this.id = id;}
@@ -32,4 +33,6 @@ public class Estadia {
     public void setMultas(double multas) {this.multas = multas;}
     public Huesped getHuesped() {return huesped;}
     public void setHuesped(Huesped huesped) {this.huesped = huesped;}
+    public Reservacion getReserva() {return reserva;}
+    public void setReserva(Reservacion reserva) {this.reserva = reserva;}
 }

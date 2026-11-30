@@ -1,4 +1,5 @@
 package org.example.proyectohotel.domain.entities;
+import java.util.UUID;
 
 public abstract class Empleado {
     private int id;
