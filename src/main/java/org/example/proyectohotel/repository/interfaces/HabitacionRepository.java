@@ -1,4 +1,4 @@
-package org.example.proyectohotel.repository;
+package org.example.proyectohotel.repository.interfaces;
 import org.example.proyectohotel.domain.entities.Habitacion;
 import java.util.ArrayList;
 

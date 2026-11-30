@@ -1,5 +1,4 @@
 package org.example.proyectohotel.repository.dto;
-import com.google.gson.Gson;
 
 public class HabitacionData {
     public int id;

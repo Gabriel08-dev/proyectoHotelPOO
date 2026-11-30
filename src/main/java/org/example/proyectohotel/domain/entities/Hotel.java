@@ -26,4 +26,7 @@ public class Hotel {
     public void agregarHabitacion(Habitacion h) {habitaciones.add(h);}
     public ArrayList<Huesped> getHuespedes() {return huespedes;}
     public void agregarHuesped(Huesped huesped) {huespedes.add(huesped);}
+    public void setEmpleados(ArrayList<Empleado> empleados) {this.empleados = empleados;}
+    public void setHabitaciones(ArrayList<Habitacion> habitaciones) {this.habitaciones = habitaciones;}
+    public void setHuespedes(ArrayList<Huesped> huespedes) {this.huespedes = huespedes;}
 }
