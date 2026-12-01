@@ -3,8 +3,16 @@ package org.example.proyectohotel.domain.entities;
 import org.example.proyectohotel.domain.enums.EstadoHabitacion;
 
 public class EmpleadoMantenimiento extends Empleado {
-    final int BONO_HABITACION_ARREGLADA = 100;
+    final int BONO_HABITACION_ARREGLADA = 150;
     private int habitacionesArregladas = 0;
+
+    public int getHabitacionesArregladas() {
+        return habitacionesArregladas;
+    }
+    public void setHabitacionesArregladas(int habitacionesArregladas) {
+        this.habitacionesArregladas = habitacionesArregladas;
+    }
+
     @Override
     public double calcularBono() {
         //Cada habitacion arreglada equivale a 150 lps.

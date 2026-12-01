@@ -35,4 +35,5 @@ public class Estadia {
     public void setHuesped(Huesped huesped) {this.huesped = huesped;}
     public Reservacion getReserva() {return reserva;}
     public void setReserva(Reservacion reserva) {this.reserva = reserva;}
+
 }

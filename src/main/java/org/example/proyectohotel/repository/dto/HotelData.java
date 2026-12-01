@@ -11,7 +11,6 @@ public class HotelData {
     public String direccion;
     public String telefono;
     public String correo;
-    public ArrayList<Empleado> empleados;
-    public ArrayList<Habitacion> habitaciones;
-    public ArrayList<Huesped> huespedes;
+    public ArrayList<Integer> habitacionesIds;
+    public ArrayList<Integer> huespedesIds;
 }

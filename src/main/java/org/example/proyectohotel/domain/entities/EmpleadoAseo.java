@@ -17,4 +17,12 @@ public class EmpleadoAseo extends Empleado{
             habitacionesLimpiadas += 1;
         }
     }
+
+    public int getHabitacionesLimpiadas() {
+        return habitacionesLimpiadas;
+    }
+
+    public void setHabitacionesLimpiadas(int habitacionesLimpiadas) {
+        this.habitacionesLimpiadas = habitacionesLimpiadas;
+    }
 }

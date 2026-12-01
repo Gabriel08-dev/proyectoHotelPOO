@@ -8,11 +8,15 @@ public class HabitacionMapper {
     public HabitacionData toData(Habitacion habitacion) {
         HabitacionData hd = new HabitacionData();
         hd.id = habitacion.getId();
-        hd.estado = habitacion.getEstado().name();
+        if (habitacion.getEstado() != null) {
+            hd.estado = habitacion.getEstado().name();
+        }
+        if (habitacion.getTiposHabitaciones() != null) {
+            hd.tipoHabitacion = habitacion.getTiposHabitaciones().name();
+        }
         hd.cantidadPersonas = habitacion.getCantidadPersonas();
         hd.numeroHabitacion = habitacion.getNumeroHabitacion();
         hd.precioNoche = habitacion.getPrecioNoche();
-        hd.tipoHabitacion = habitacion.getTiposHabitaciones().name();
         hd.piso = habitacion.getPiso();
         return hd;
     }
@@ -20,11 +24,15 @@ public class HabitacionMapper {
         Habitacion h = new Habitacion();
         h.setId(hd.id);
         h.setCantidadPersonas(hd.cantidadPersonas);
-        h.setEstado(EstadoHabitacion.valueOf(hd.estado));
+        if (hd.estado != null) {
+            h.setEstado(EstadoHabitacion.valueOf(hd.estado));
+        }
         h.setNumeroHabitacion(hd.numeroHabitacion);
         h.setPiso(hd.piso);
         h.setPrecioNoche(hd.precioNoche);
-        h.setTiposHabitaciones(TiposHabitaciones.valueOf(hd.tipoHabitacion));
+        if (hd.tipoHabitacion != null) {
+            h.setTiposHabitaciones(TiposHabitaciones.valueOf(hd.tipoHabitacion));
+        }
         return h;
     }
 }
