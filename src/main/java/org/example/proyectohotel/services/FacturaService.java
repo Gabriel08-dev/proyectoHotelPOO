@@ -22,8 +22,24 @@ public class FacturaService {
     public void generarFactura(int id, int idEstadia, String rtn, double descuentos) {
         Factura factura = new Factura();
         Estadia estadia = estadiaRepository.buscarPorId(idEstadia);
+        for (Factura existente : facturaRepository.listar()) {
+            if (existente.getIdEstadia() == idEstadia) {
+                throw new IllegalStateException(
+                        "Esta estadia ya tiene una factura"
+                );
+            }
+        }
         if (estadia == null) {
             throw new IllegalArgumentException("Estadia invalida");
+        }
+        if (estadia.getCheckIn() == null || estadia.getCheckOut() == null) {
+            throw new IllegalStateException("La estadia no ha finalizado");
+        }
+        if (estadia.getTotalNoches() <= 0) {
+            throw new IllegalStateException("Total de noches invalido");
+        }
+        if (estadia.getHabitacion() == null || estadia.getHuesped() == null) {
+            throw new IllegalStateException("La estadia no tiene sus relaciones completas");
         }
         if (id >= 0) {
             factura.setId(id);
@@ -76,6 +92,18 @@ public class FacturaService {
         } else {
             throw new IllegalArgumentException("Precio debe de ser mayor que 0");
         }
+        double importeAntesDeDescuento =
+                factura.getPrecioNoche() * factura.getTotalNoches()
+                        + factura.getMultas();
+
+        double impuestos = importeAntesDeDescuento * 0.15;
+
+        if (descuentos > importeAntesDeDescuento + impuestos) {
+            throw new IllegalArgumentException(
+                    "El descuento no puede superar el importe de la factura"
+            );
+        }
+        factura.setIdEstadia(idEstadia);
         factura.setSubTotal(factura.calcularSubtotal());
         factura.setImpuestos(factura.calcularImpuestos());
         factura.setTotal(factura.calcularTotal());

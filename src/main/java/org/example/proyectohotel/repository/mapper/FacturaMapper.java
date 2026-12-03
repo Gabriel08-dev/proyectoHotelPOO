@@ -18,6 +18,7 @@ public class FacturaMapper {
         fd.checkOut = fact.getCheckOut();
         fd.checkIn = fact.getCheckIn();
         fd.total = fact.getTotal();
+        fd.idEstadia = fact.getIdEstadia();
         return fd;
     }
     public Factura toEntity(FacturaData fd) {
@@ -28,6 +29,7 @@ public class FacturaMapper {
         fact.setDescuentos(fd.descuentos);
         fact.setId(fd.id);
         fact.setCheckIn(fd.checkIn);
+        fact.setIdEstadia(fd.idEstadia);
         fact.setImpuestos(fd.impuestos);
         fact.setPrecioNoche(fd.precioNoche);
         fact.setRtn(fd.rtn);

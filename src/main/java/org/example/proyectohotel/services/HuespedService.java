@@ -57,10 +57,14 @@ public class HuespedService {
         } else {
             throw new IllegalArgumentException("Telefono nulo");
         }
-        if (habitacion != null) {
+        if (idHabitacion >= 0) {
+            if (habitacion == null) {
+                throw new IllegalArgumentException("Habitacion inexistente");
+            }
             huesped.setHabitacionAsignada(habitacion);
-        } else {
-            throw new IllegalArgumentException("Habitacion inexistente");
+        }
+        if (servicios == null) {
+            servicios = new ArrayList<>();
         }
         for (Servicios servicio: servicios) {
             if (servicio != null) {
@@ -75,17 +79,13 @@ public class HuespedService {
             throw new IllegalArgumentException("Metodo de Pago nulo");
         }
         huespedRepository.guardar(huesped);
-        habitacion.marcarComoReservada();
-        habitacionRepository.actualizar(habitacion);
     }
     public void eliminarHuesped(int id) {
         Huesped huesped = huespedRepository.buscarPorId(id);
         if (huesped == null) {
-            throw new IllegalArgumentException("Huesped nulo");
+            throw new IllegalArgumentException("Huesped no existente");
         }
-        huesped.getHabitacionAsignada().marcarComoDisponible();
         huespedRepository.eliminarPorId(id);
-        habitacionRepository.actualizar(huesped.getHabitacionAsignada());
     }
     public void agregarServicio(int idHuesped, Servicios servicio) {
         Huesped huesped = huespedRepository.buscarPorId(idHuesped);
@@ -104,7 +104,7 @@ public class HuespedService {
         Huesped huesped = huespedRepository.buscarPorId(idHuesped);
         if (huesped != null) {
             if(servicio != null) {
-                huesped.getServicios().remove(servicio);
+                huesped.eliminarServicio(servicio);
             } else {
                 throw new IllegalArgumentException("Servicio nulo");
             }

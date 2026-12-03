@@ -19,7 +19,7 @@ public class EmpleadoService {
         this.habitacionRepository = habitacionRepository;
     }
     public Empleado buscarPorId(int id) {
-        return empleadoRepository.buscarPorId(id) != null ? empleadoRepository.buscarPorId(id) : null;
+        return empleadoRepository.buscarPorId(id);
     }
     public ArrayList<Empleado> listar() {
         return empleadoRepository.listar();
@@ -91,6 +91,7 @@ public class EmpleadoService {
         if (hotel == null) {
             throw new IllegalArgumentException("Hotel invalido");
         }
+        empleado.setHotel(hotel);
         empleado.setBono(empleado.calcularBono());
         if (horasLaborales >= 0) {
             empleado.setHorasLaborales(horasLaborales);
@@ -130,21 +131,13 @@ public class EmpleadoService {
             throw new IllegalArgumentException("Telefono nulo");
         }
         empleadoRepository.actualizar(empleado);
-        int index = hotel.getEmpleados().indexOf(empleado);
-        hotel.getEmpleados().set(index, empleado);
-        hotelRepository.actualizar(hotel);
     }
     public void eliminarEmpleado(int id) {
         Empleado empleado = empleadoRepository.buscarPorId(id);
-        Hotel hotel = hotelRepository.buscarPorId(empleado.getHotel().getId());
-        int index = hotel.getEmpleados().indexOf(empleado);
-        if (empleado != null) {
-            empleadoRepository.eliminarPorId(id);
-            hotel.getEmpleados().remove(index);
-            hotelRepository.actualizar(hotel);
-        } else {
+        if (empleado == null) {
             throw new IllegalArgumentException("Empleado no encontrado");
         }
+        empleadoRepository.eliminarPorId(id);
     }
     private static Empleado getEmpleado(TipoEmpleado tipoEmpleado) {
         Empleado empleado;
@@ -168,25 +161,51 @@ public class EmpleadoService {
         return empleado.calcularSalario();
     }
     public void asearHabitacion(int idHabitacion, EmpleadoAseo empleadoAseo) {
-        Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
-        int habitacionesLimpiadas = empleadoAseo.getHabitacionesLimpiadas();
-        if (habitacion.getEstado() == EstadoHabitacion.SUCIA) {
-            habitacion.marcarComoDisponible();
-            habitacionesLimpiadas += 1;
-            empleadoAseo.setHabitacionesLimpiadas(habitacionesLimpiadas);
-            empleadoRepository.actualizar(empleadoAseo);
-            habitacionRepository.actualizar(habitacion);
+        if (empleadoAseo == null) {
+            throw new IllegalArgumentException("Empleado de aseo inexistente");
         }
+        Empleado empleado = empleadoRepository.buscarPorId(empleadoAseo.getId());
+        if (!(empleado instanceof EmpleadoAseo)) {
+            throw new IllegalArgumentException("El empleado no pertenece al area de aseo");
+        }
+        Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
+        if (habitacion == null) {
+            throw new IllegalArgumentException("Habitacion inexistente");
+        }
+        if (habitacion.getEstado() != EstadoHabitacion.SUCIA) {
+            throw new IllegalStateException("La habitacion no esta sucia");
+        }
+        EmpleadoAseo aseo = (EmpleadoAseo) empleado;
+        aseo.asearHabitacion(habitacion);
+        aseo.setBono(aseo.calcularBono());
+        empleadoRepository.actualizar(aseo);
+        habitacionRepository.actualizar(habitacion);
     }
     public void arreglarHabitacion(int idHabitacion, EmpleadoMantenimiento empleadoMantenimiento) {
-        Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
-        int habitacionesArregladas = empleadoMantenimiento.getHabitacionesArregladas();
-        if (habitacion.getEstado() == EstadoHabitacion.FUERA_DE_SERVICIO) {
-            habitacion.marcarComoDisponible();
-            habitacionesArregladas += 1;
-            empleadoMantenimiento.setHabitacionesArregladas(habitacionesArregladas);
-            empleadoRepository.actualizar(empleadoMantenimiento);
-            habitacionRepository.actualizar(habitacion);
+        if (empleadoMantenimiento == null) {
+            throw new IllegalArgumentException("Empleado de mantenimiento inexistente");
         }
+        Empleado empleado = empleadoRepository.buscarPorId(
+                empleadoMantenimiento.getId()
+        );
+        if (!(empleado instanceof EmpleadoMantenimiento)) {
+            throw new IllegalArgumentException(
+                    "El empleado no pertenece al area de mantenimiento"
+            );
+        }
+        Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
+        if (habitacion == null) {
+            throw new IllegalArgumentException("Habitacion inexistente");
+        }
+        if (habitacion.getEstado() != EstadoHabitacion.FUERA_DE_SERVICIO) {
+            throw new IllegalStateException(
+                    "La habitacion no esta fuera de servicio"
+            );
+        }
+        EmpleadoMantenimiento mantenimiento = (EmpleadoMantenimiento) empleado;
+        mantenimiento.arreglarHabitacion(habitacion);
+        mantenimiento.setBono(mantenimiento.calcularBono());
+        empleadoRepository.actualizar(mantenimiento);
+        habitacionRepository.actualizar(habitacion);
     }
 }

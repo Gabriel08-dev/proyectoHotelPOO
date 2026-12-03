@@ -36,10 +36,18 @@ public class ReservacionService {
         Reservacion reservacion = new Reservacion();
         if (id >= 0) {
             reservacion.setId(id);
+        } else {
+            throw new IllegalArgumentException("Id invalido");
+        }
+        if (reservacionRepository.buscarPorId(id) != null) {
+            throw new IllegalArgumentException("Ya existe una reservacion con ese ID");
         }
         Hotel hotel = hotelRepository.buscarPorId(idHotel);
         Huesped huesped = huespedRepository.buscarPorId(idHuesped);
         Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
+        if (habitacion.getEstado() != EstadoHabitacion.DISPONIBLE) {
+            throw new IllegalStateException("Habitacion no disponible");
+        }
         if(hotel != null) {
             reservacion.setHotel(hotel);
         } else {
@@ -78,8 +86,14 @@ public class ReservacionService {
         if (reservacion == null) {
             throw new IllegalArgumentException("Reservacion no existente");
         }
-        reservacion.getHabitacion().marcarComoDisponible();
+        Habitacion habitacion = reservacion.getHabitacion();
+        if (habitacion.getEstado() != EstadoHabitacion.RESERVADA) {
+            throw new IllegalStateException(
+                    "Solo se pueden eliminar reservaciones que aun no han iniciado"
+            );
+        }
         reservacionRepository.eliminarPorId(id);
-        habitacionRepository.actualizar(reservacion.getHabitacion());
+        habitacion.marcarComoDisponible();
+        habitacionRepository.actualizar(habitacion);
     }
 }

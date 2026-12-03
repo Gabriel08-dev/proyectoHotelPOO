@@ -37,6 +37,11 @@ public class HotelService {
         } else {
             throw new IllegalArgumentException("Habitaciones nulas");
         }
+        if (id >= 0) {
+            hotel.setId(id);
+        } else {
+            throw new IllegalArgumentException("Id invalido");
+        }
         ArrayList<Huesped> huespedes = huespedRepository.listar();
         if (huespedes != null) {
             hotel.setHuespedes(huespedes);
@@ -54,11 +59,6 @@ public class HotelService {
             hotel.setEmpleados(empleadoDelHotel);
         } else {
             throw new IllegalArgumentException("Huespedes nulos");
-        }
-        if (id >= 0) {
-            hotel.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id invalido");
         }
         if (nombre != null) {
             if (!nombre.isEmpty()) {
@@ -100,10 +100,21 @@ public class HotelService {
     }
     public void eliminarHotel(int id) {
         Hotel hotel = hotelRepository.buscarPorId(id);
-        if (hotel != null) {
-            eliminarHotel(id);
-        } else {
-            throw new IllegalArgumentException("Hotel no encontrado, revisar el id");
+        if (hotel == null) {
+            throw new IllegalArgumentException("Hotel no encontrado");
         }
+        if (!hotel.getHabitaciones().isEmpty() || !hotel.getHuespedes().isEmpty()) {
+            throw new IllegalStateException(
+                    "No se puede eliminar un hotel que tiene habitaciones o huéspedes"
+            );
+        }
+        for (Empleado empleado : empleadoRepository.listar()) {
+            if (empleado.getHotel() != null && empleado.getHotel().getId() == id) {
+                throw new IllegalStateException(
+                        "No se puede eliminar un hotel que tiene empleados"
+                );
+            }
+        }
+        hotelRepository.eliminarPorId(id);
     }
 }

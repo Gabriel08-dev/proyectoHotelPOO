@@ -15,4 +15,5 @@ public class FacturaData {
     public double subTotal;
     public double impuestos;
     public double total;
+    public int idEstadia;
 }

@@ -15,6 +15,9 @@ public class Factura {
     private double subTotal;
     private double impuestos;
     private double total;
+    private int idEstadia;
+    public int getIdEstadia() {return idEstadia;}
+    public void setIdEstadia(int idEstadia) {this.idEstadia = idEstadia;}
     public int getId() {return id;}
     public void setId(int id) {this.id = id;}
     public String getCliente() {return cliente;}

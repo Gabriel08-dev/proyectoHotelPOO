@@ -22,41 +22,37 @@ public class HabitacionService {
     public ArrayList<Habitacion> listar() {
         return habitacionRepository.listar();
     }
-    public void actualizarHabitacion(int id, int idHotel, int numeroHabitacion,int piso, TiposHabitaciones tipoHabitacion, EstadoHabitacion estado, double precioNoche) {
+    public void actualizarHabitacion(int id, int idHotel,
+                                     int numeroHabitacion, int piso,
+                                     TiposHabitaciones tipoHabitacion,
+                                     EstadoHabitacion estado,
+                                     double precioNoche) {
         Habitacion habitacion = habitacionRepository.buscarPorId(id);
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
-        int index = hotel.getHabitaciones().indexOf(habitacion);
-        if (hotel == null) {
-            throw new IllegalArgumentException("Hotel a referenciar no existente");
+        if (habitacion == null) {
+            throw new IllegalArgumentException("Habitacion inexistente");
         }
-        if(numeroHabitacion>=1) {
-            habitacion.setNumeroHabitacion(numeroHabitacion);
-        } else {
+        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        if (hotel == null) {
+            throw new IllegalArgumentException("Hotel inexistente");
+        }
+        if (numeroHabitacion < 1) {
             throw new IllegalArgumentException("Numero de habitacion invalido");
         }
-        if (tipoHabitacion != null) {
-            habitacion.setTiposHabitaciones(tipoHabitacion);
-        } else {
-            throw new IllegalArgumentException("Tipo de Habitacion nulo");
-        }
-        if (estado != null) {
-            habitacion.setEstado(estado);
-        } else {
-            throw new IllegalArgumentException("Estado de Habitacion nulo");
-        }
-        if (precioNoche > 0) {
-            habitacion.setPrecioNoche(precioNoche);
-        } else {
-            throw new IllegalArgumentException("El precio de noche no puede ser menor o igual a 0");
-        }
-        if (piso > 0) {
-            habitacion.setPiso(piso);
-        } else {
+        if (piso < 0) {
             throw new IllegalArgumentException("Numero de piso invalido");
         }
+        if (tipoHabitacion == null || estado == null) {
+            throw new IllegalArgumentException("Tipo o estado invalido");
+        }
+        if (precioNoche <= 0) {
+            throw new IllegalArgumentException("Precio por noche invalido");
+        }
+        habitacion.setNumeroHabitacion(numeroHabitacion);
+        habitacion.setPiso(piso);
+        habitacion.setTiposHabitaciones(tipoHabitacion);
+        habitacion.setEstado(estado);
+        habitacion.setPrecioNoche(precioNoche);
         habitacionRepository.actualizar(habitacion);
-        hotel.getHabitaciones().set(index, habitacion);
-        hotelRepository.actualizar(hotel);
     }
     public void crearHabitacion(int id, int idHotel, int numeroHabitacion,int piso, TiposHabitaciones tipoHabitacion, EstadoHabitacion estado, double precioNoche){
         Habitacion habitacion = new Habitacion();
@@ -89,26 +85,35 @@ public class HabitacionService {
         } else {
             throw new IllegalArgumentException("El precio de noche no puede ser menor o igual a 0");
         }
-        if (piso > 0) {
+        if (piso >= 0) {
             habitacion.setPiso(piso);
         } else {
             throw new IllegalArgumentException("Numero de piso invalido");
         }
+        habitacion.setEstado(EstadoHabitacion.DISPONIBLE);
         habitacionRepository.guardar(habitacion);
         hotel.getHabitaciones().add(habitacion);
         hotelRepository.actualizar(hotel);
     }
     public void eliminarHabitacion(int id, int idHotel) {
         Habitacion habitacion = habitacionRepository.buscarPorId(id);
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
-        int index = hotel.getHabitaciones().indexOf(habitacion);
-        if (habitacion != null) {
-            habitacionRepository.eliminarPorId(id);
-            if (index >= 0) {
-                hotel.getHabitaciones().remove(index);
-                hotelRepository.actualizar(hotel);
-            }
+        if (habitacion == null) {
+            throw new IllegalArgumentException("Habitacion inexistente");
         }
+        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        if (hotel == null) {
+            throw new IllegalArgumentException("Hotel inexistente");
+        }
+        if (habitacion.getEstado() != EstadoHabitacion.DISPONIBLE) {
+            throw new IllegalStateException(
+                    "Solo se pueden eliminar habitaciones disponibles"
+            );
+        }
+        habitacionRepository.eliminarPorId(id);
+        hotel.getHabitaciones().removeIf(
+                h -> h.getId() == habitacion.getId()
+        );
+        hotelRepository.actualizar(hotel);
     }
     public void marcarComoDisponible(int id) {
         Habitacion habitacion = habitacionRepository.buscarPorId(id);
