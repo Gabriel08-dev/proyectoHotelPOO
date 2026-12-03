@@ -79,7 +79,7 @@ public class ReservacionService {
             throw new IllegalArgumentException("Reservacion no existente");
         }
         reservacion.getHabitacion().marcarComoDisponible();
-        habitacionRepository.actualizar(reservacion.getHabitacion());
         reservacionRepository.eliminarPorId(id);
+        habitacionRepository.actualizar(reservacion.getHabitacion());
     }
 }

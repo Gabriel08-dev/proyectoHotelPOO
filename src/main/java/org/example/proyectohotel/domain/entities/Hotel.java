@@ -7,9 +7,9 @@ public class Hotel {
     private String direccion;
     private String telefono;
     private String correo;
-    private ArrayList<Empleado> empleados = new ArrayList<Empleado>();
-    private ArrayList<Habitacion> habitaciones = new ArrayList<Habitacion>();
-    private ArrayList<Huesped> huespedes = new ArrayList<Huesped>();
+    private ArrayList<Empleado> empleados = new ArrayList<>();
+    private ArrayList<Habitacion> habitaciones = new ArrayList<>();
+    private ArrayList<Huesped> huespedes = new ArrayList<>();
     public int getId() {return id;}
     public String getNombre() {return nombre;}
     public String getDireccion() {return direccion;}
