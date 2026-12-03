@@ -92,17 +92,6 @@ public class FacturaService {
         } else {
             throw new IllegalArgumentException("Precio debe de ser mayor que 0");
         }
-        double importeAntesDeDescuento =
-                factura.getPrecioNoche() * factura.getTotalNoches()
-                        + factura.getMultas();
-
-        double impuestos = importeAntesDeDescuento * 0.15;
-
-        if (descuentos > importeAntesDeDescuento + impuestos) {
-            throw new IllegalArgumentException(
-                    "El descuento no puede superar el importe de la factura"
-            );
-        }
         factura.setIdEstadia(idEstadia);
         factura.setSubTotal(factura.calcularSubtotal());
         factura.setImpuestos(factura.calcularImpuestos());

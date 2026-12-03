@@ -45,6 +45,15 @@ public class ReservacionService {
         Hotel hotel = hotelRepository.buscarPorId(idHotel);
         Huesped huesped = huespedRepository.buscarPorId(idHuesped);
         Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
+        if(habitacion != null) {
+            if(habitacion.getEstado() == EstadoHabitacion.DISPONIBLE) {
+                reservacion.setHabitacion(habitacion);
+            } else {
+                throw new IllegalArgumentException("Habitacion No Disponible");
+            }
+        } else {
+            throw new IllegalArgumentException("Habitacion No Existente");
+        }
         if (habitacion.getEstado() != EstadoHabitacion.DISPONIBLE) {
             throw new IllegalStateException("Habitacion no disponible");
         }
@@ -57,15 +66,6 @@ public class ReservacionService {
             reservacion.setHuesped(huesped);
         } else {
             throw new IllegalArgumentException("Huesped No Existente");
-        }
-        if(habitacion != null) {
-            if(habitacion.getEstado() == EstadoHabitacion.DISPONIBLE) {
-                reservacion.setHabitacion(habitacion);
-            } else {
-                throw new IllegalArgumentException("Habitacion No Disponible");
-            }
-        } else {
-            throw new IllegalArgumentException("Habitacion No Existente");
         }
         if(checkIn == null || checkOut == null) {
             throw new IllegalArgumentException("Fechas nulas");

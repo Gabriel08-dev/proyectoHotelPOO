@@ -11,16 +11,11 @@ import java.util.ArrayList;
 public class EstadiaService {
     private static final double MULTA_POR_NOCHE_EXCEDIDA = 500;
     private final EstadiaRepository estadiaRepository;
-    private final HotelRepository hotelRepository;
-    private final HuespedRepository huespedRepository;
     private final ReservacionRepository reservacionRepository;
     private final HabitacionRepository habitacionRepository;
-    public EstadiaService(EstadiaRepository estadiaRepository, HotelRepository hotelRepository,
-                          HuespedRepository huespedRepository, ReservacionRepository reservacionRepository,
+    public EstadiaService(EstadiaRepository estadiaRepository, ReservacionRepository reservacionRepository,
                           HabitacionRepository habitacionRepository){
-        this.hotelRepository = hotelRepository;
         this.estadiaRepository = estadiaRepository;
-        this.huespedRepository = huespedRepository;
         this.reservacionRepository = reservacionRepository;
         this.habitacionRepository = habitacionRepository;
     }

@@ -22,18 +22,12 @@ public class HabitacionService {
     public ArrayList<Habitacion> listar() {
         return habitacionRepository.listar();
     }
-    public void actualizarHabitacion(int id, int idHotel,
-                                     int numeroHabitacion, int piso,
-                                     TiposHabitaciones tipoHabitacion,
-                                     EstadoHabitacion estado,
+    public void actualizarHabitacion(int id, int numeroHabitacion, int piso,
+                                     TiposHabitaciones tipoHabitacion, EstadoHabitacion estado,
                                      double precioNoche) {
         Habitacion habitacion = habitacionRepository.buscarPorId(id);
         if (habitacion == null) {
             throw new IllegalArgumentException("Habitacion inexistente");
-        }
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
-        if (hotel == null) {
-            throw new IllegalArgumentException("Hotel inexistente");
         }
         if (numeroHabitacion < 1) {
             throw new IllegalArgumentException("Numero de habitacion invalido");
@@ -54,7 +48,9 @@ public class HabitacionService {
         habitacion.setPrecioNoche(precioNoche);
         habitacionRepository.actualizar(habitacion);
     }
-    public void crearHabitacion(int id, int idHotel, int numeroHabitacion,int piso, TiposHabitaciones tipoHabitacion, EstadoHabitacion estado, double precioNoche){
+    public void crearHabitacion(int id, int idHotel, int numeroHabitacion,int piso,
+                                TiposHabitaciones tipoHabitacion, EstadoHabitacion estado,
+                                double precioNoche){
         Habitacion habitacion = new Habitacion();
         Hotel hotel = hotelRepository.buscarPorId(idHotel);
         if (hotel == null) {
@@ -110,9 +106,7 @@ public class HabitacionService {
             );
         }
         habitacionRepository.eliminarPorId(id);
-        hotel.getHabitaciones().removeIf(
-                h -> h.getId() == habitacion.getId()
-        );
+        hotel.getHabitaciones().removeIf(h -> h.getId() == habitacion.getId());
         hotelRepository.actualizar(hotel);
     }
     public void marcarComoDisponible(int id) {
