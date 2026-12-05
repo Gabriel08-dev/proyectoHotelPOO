@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="622.0" prefWidth="887.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyectohotel.controllers.MainController">
+    <left>
+        <VBox prefWidth="220.0" spacing="12.0">
+            <padding><Insets bottom="24.0" left="16.0" right="16.0" top="24.0" /></padding>
+            <Label text="SISTEMA HOTELERO" />
+            <Button fx:id="btn_dashboard" maxWidth="Infinity" onAction="#mostrarDashboard" text="Dashboard" />
+            <Button fx:id="btn_habitaciones" maxWidth="Infinity" onAction="#mostrarHabitaciones" text="Habitaciones" />
+            <Button fx:id="btn_empleados" maxWidth="Infinity" onAction="#mostrarEmpleados" text="Empleados" />
+            <Button fx:id="btn_reservaciones" maxWidth="Infinity" onAction="#mostrarReservaciones" text="Reservaciones" />
+            <Button fx:id="btn_estadias" maxWidth="Infinity" onAction="#mostrarEstadias" text="Estadías" />
+            <Button fx:id="btn_facturas" maxWidth="Infinity" onAction="#mostrarFacturas" mnemonicParsing="false" prefHeight="26.0" prefWidth="199.0" text="Facturas" />
+            <Button fx:id="btn_huespedes" maxWidth="Infinity" onAction="#mostrarHuespedes" mnemonicParsing="false" prefHeight="26.0" prefWidth="199.0" text="Huespedes" />
+        </VBox>
+    </left>
+    <center>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <padding><Insets bottom="18.0" left="24.0" right="24.0" top="18.0" /></padding>
+                    <Label fx:id="lblTituloModulo" text="Dashboard" />
+                </HBox>
+            </top>
+            <center>
+                <StackPane fx:id="contentArea" minHeight="0.0" minWidth="0.0" />
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

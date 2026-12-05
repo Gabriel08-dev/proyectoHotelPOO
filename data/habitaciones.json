@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": 0,
+    "numeroHabitacion": 1,
+    "piso": 4,
+    "tipoHabitacion": "DOBLE",
+    "estado": "SUCIA",
+    "cantidadPersonas": 0,
+    "precioNoche": 1208.0
+  }
+]

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyectohotel.controllers.HabitacionController">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0" /></padding>
+    <Label text="Habitaciones" />
+    <HBox spacing="10.0">
+        <TextField fx:id="txtBuscar" promptText="Buscar habitación..." />
+        <ComboBox fx:id="cmbFiltroEstado" promptText="Filtrar por estado" />
+        <Button onAction="#abrirFormularioHabitacion" text="Nueva habitación" />
+    </HBox>
+    <TableView fx:id="tablaHabitaciones" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="70.0" text="ID" />
+            <TableColumn fx:id="colPiso" prefWidth="70.0" text="Piso" />
+            <TableColumn fx:id="colNumero" prefWidth="120.0" text="Número" />
+            <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
+            <TableColumn fx:id="colPrecio" prefWidth="150.0" text="Precio por noche" />
+            <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado" />
+        </columns>
+      <columnResizePolicy>
+         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+      </columnResizePolicy>
+    </TableView>
+    <HBox spacing="10.0">
+        <Button onAction="#editarHabitacion" text="Editar seleccionada" />
+        <Button onAction="#eliminarHabitacion" text="Eliminar seleccionada" />
+    </HBox>
+</VBox>

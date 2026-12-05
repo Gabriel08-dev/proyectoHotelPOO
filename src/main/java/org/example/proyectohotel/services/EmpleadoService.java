@@ -6,6 +6,7 @@ import org.example.proyectohotel.domain.enums.TipoEmpleado;
 import org.example.proyectohotel.repository.interfaces.EmpleadoRepository;
 import org.example.proyectohotel.repository.interfaces.HabitacionRepository;
 import org.example.proyectohotel.repository.interfaces.HotelRepository;
+import org.example.proyectohotel.utils.IdGenerator.IdGenerator;
 
 import java.util.ArrayList;
 
@@ -13,10 +14,12 @@ public class EmpleadoService {
     private final EmpleadoRepository empleadoRepository;
     private final HotelRepository hotelRepository;
     private final HabitacionRepository habitacionRepository;
-    public EmpleadoService(EmpleadoRepository empleadoRepository, HotelRepository hotelRepository, HabitacionRepository habitacionRepository) {
+    private final IdGenerator generator;
+    public EmpleadoService(EmpleadoRepository empleadoRepository, HotelRepository hotelRepository, HabitacionRepository habitacionRepository, IdGenerator generator) {
         this.empleadoRepository = empleadoRepository;
         this.hotelRepository = hotelRepository;
         this.habitacionRepository = habitacionRepository;
+        this.generator = generator;
     }
     public Empleado buscarPorId(int id) {
         return empleadoRepository.buscarPorId(id);
@@ -24,16 +27,12 @@ public class EmpleadoService {
     public ArrayList<Empleado> listar() {
         return empleadoRepository.listar();
     }
-    public void crearEmpleado(int id, String nombre, String correo, int idHotel,
+    public void crearEmpleado( String nombre, String correo,
                               String telefono, int horasLaborales, double salarioH,
                               TipoEmpleado tipoEmpleado) {
         Empleado empleado = getEmpleado(tipoEmpleado);
         empleado.setBono(empleado.calcularBono());
-        if (id >= 0) {
-            empleado.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id nulo");
-        }
+        empleado.setId(generator.generarId());
         if (horasLaborales >= 0) {
             empleado.setHorasLaborales(horasLaborales);
         } else {
@@ -44,7 +43,7 @@ public class EmpleadoService {
         } else {
             throw new IllegalArgumentException("Horas Laborales nulo");
         }
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        Hotel hotel = hotelRepository.buscarPorId(0);
         if (hotel != null) {
             empleado.setHotel(hotel);
         } else {
@@ -81,13 +80,13 @@ public class EmpleadoService {
         hotel.getEmpleados().add(empleado);
         hotelRepository.actualizar(hotel);
     }
-    public void actualizarEmpleado(int id, String nombre, String correo, int idHotel,
+    public void actualizarEmpleado(int id, String nombre, String correo,
                               String telefono, int horasLaborales, double salarioH) {
         Empleado empleado = empleadoRepository.buscarPorId(id);
         if (empleado == null) {
             throw new IllegalArgumentException("Empleado no encontrado");
         }
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        Hotel hotel = hotelRepository.buscarPorId(0);
         if (hotel == null) {
             throw new IllegalArgumentException("Hotel invalido");
         }

@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": 0,
+    "hotelId": 0,
+    "checkIn": "2026-12-01",
+    "checkOut": "2026-12-03",
+    "nochesReservadas": 2,
+    "habitacionId": 0,
+    "huespedId": 0
+  }
+]

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.proyectohotel.controllers.DashboardController"
+      spacing="20.0">
+    <padding><Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/></padding>
+    <Label text="Dashboard"/>
+    <Label fx:id="lblNombreHotel" text="Nombre del hotel"/>
+    <GridPane hgap="16.0" vgap="16.0">
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="6.0">
+            <Label text="Total de habitaciones"/>
+            <Label fx:id="lblTotalHabitaciones" text="0"/>
+        </VBox>
+        <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="6.0">
+            <Label text="Habitaciones disponibles"/>
+            <Label fx:id="lblHabitacionesDisponibles" text="0"/>
+        </VBox>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="6.0">
+            <Label text="Habitaciones ocupadas"/>
+            <Label fx:id="lblHabitacionesOcupadas" text="0"/>
+        </VBox>
+        <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="6.0">
+            <Label text="Reservaciones"/>
+            <Label fx:id="lblTotalReservaciones" text="0"/>
+        </VBox>
+        <VBox GridPane.columnIndex="0" GridPane.rowIndex="2" spacing="6.0">
+            <Label text="Huéspedes registrados"/>
+            <Label fx:id="lblTotalHuespedes" text="0"/>
+        </VBox>
+    </GridPane>
+</VBox>

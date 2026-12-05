@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="460" spacing="12" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyectohotel.controllers.EstadiaFormController">
+    <padding><Insets bottom="20" left="22" right="22" top="20" /></padding>
+    <Label fx:id="lblTitulo" text="Registrar estadía" />
+    <Label text="Reservación asociada" /><ComboBox fx:id="cmbReservacion" maxWidth="Infinity" promptText="Seleccione una reservación" />
+    <HBox alignment="CENTER_RIGHT" spacing="10"><Button fx:id="btnCancelar" onAction="#cancelar" text="Cancelar" /><Button fx:id="btnGuardar" onAction="#guardarEstadia" text="Guardar" /></HBox>
+</VBox>

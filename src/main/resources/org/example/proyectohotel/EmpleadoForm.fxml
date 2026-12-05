@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="480.0" spacing="14.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyectohotel.controllers.EmpleadoFormController">
+    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+    <Label fx:id="lblTitulo" text="Registrar empleado" />
+    <GridPane hgap="12.0" vgap="12.0">
+        <Label text="Nombre" GridPane.columnIndex="0" />
+        <TextField fx:id="txtNombre" promptText="Nombre del empleado" GridPane.columnIndex="1" />
+        <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbTipoEmpleado" maxWidth="Infinity" promptText="Seleccionar tipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Salario Por Hora" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtSalario" promptText="Salario" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <Label layoutX="10.0" layoutY="89.0" text="Telefono" GridPane.rowIndex="4" />
+      <Label layoutX="10.0" layoutY="172.0" text="Correo" GridPane.rowIndex="3" />
+      <Label layoutX="10.0" layoutY="129.0" text="Horas Laborales (Semanales)" GridPane.rowIndex="5" />
+      <TextField fx:id="txtCorreo" layoutX="174.0" layoutY="10.0" promptText="Nombre del empleado" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+      <TextField fx:id="txtTelefono" layoutX="174.0" layoutY="125.0" promptText="Nombre del empleado" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <TextField fx:id="txtHorasLaborales" layoutX="174.0" layoutY="125.0" promptText="Nombre del empleado" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" />
+         <RowConstraints minHeight="10.0" prefHeight="30.0" />
+      </rowConstraints>
+    </GridPane>
+    <HBox spacing="10.0">
+        <Button fx:id="btnSave" onAction="#guardarEmpleado" text="Guardar" />
+        <Button fx:id="btnCancel" onAction="#cancelar" text="Cancelar" />
+    </HBox>
+</VBox>

@@ -32,4 +32,8 @@ public abstract class Empleado {
         return salarioH * horasLaborales;
     }
     public abstract double calcularBono();
+
+    public char[] get() {
+        return null;
+    }
 }

@@ -6,15 +6,18 @@ import org.example.proyectohotel.domain.enums.EstadoHabitacion;
 import org.example.proyectohotel.domain.enums.TiposHabitaciones;
 import org.example.proyectohotel.repository.interfaces.HabitacionRepository;
 import org.example.proyectohotel.repository.interfaces.HotelRepository;
+import org.example.proyectohotel.utils.IdGenerator.IdGenerator;
 
 import java.util.ArrayList;
 
 public class HabitacionService {
     private final HabitacionRepository habitacionRepository;
     private final HotelRepository hotelRepository;
-    public HabitacionService(HabitacionRepository habitacionRepository, HotelRepository hotelRepository) {
+    private final IdGenerator idGenerator;
+    public HabitacionService(HabitacionRepository habitacionRepository, HotelRepository hotelRepository, IdGenerator idGenerator) {
         this.habitacionRepository = habitacionRepository;
         this.hotelRepository = hotelRepository;
+        this.idGenerator = idGenerator;
     }
     public Habitacion buscarPorId(int id) {
         return habitacionRepository.buscarPorId(id) != null ? habitacionRepository.buscarPorId(id) : null;
@@ -48,19 +51,14 @@ public class HabitacionService {
         habitacion.setPrecioNoche(precioNoche);
         habitacionRepository.actualizar(habitacion);
     }
-    public void crearHabitacion(int id, int idHotel, int numeroHabitacion,int piso,
-                                TiposHabitaciones tipoHabitacion, EstadoHabitacion estado,
-                                double precioNoche){
+    public void crearHabitacion( int numeroHabitacion,int piso,
+                                TiposHabitaciones tipoHabitacion, double precioNoche){
         Habitacion habitacion = new Habitacion();
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        Hotel hotel = hotelRepository.buscarPorId(0);
         if (hotel == null) {
             throw new IllegalArgumentException("Hotel a referenciar no existente");
         }
-        if(id >= 0){
-            habitacion.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id invalido");
-        }
+        habitacion.setId(idGenerator.generarId());
         if(numeroHabitacion>=1) {
             habitacion.setNumeroHabitacion(numeroHabitacion);
         } else {
@@ -70,11 +68,6 @@ public class HabitacionService {
             habitacion.setTiposHabitaciones(tipoHabitacion);
         } else {
             throw new IllegalArgumentException("Tipo de Habitacion nulo");
-        }
-        if (estado != null) {
-            habitacion.setEstado(estado);
-        } else {
-            throw new IllegalArgumentException("Estado de Habitacion nulo");
         }
         if (precioNoche > 0) {
             habitacion.setPrecioNoche(precioNoche);
@@ -91,12 +84,12 @@ public class HabitacionService {
         hotel.getHabitaciones().add(habitacion);
         hotelRepository.actualizar(hotel);
     }
-    public void eliminarHabitacion(int id, int idHotel) {
+    public void eliminarHabitacion(int id) {
         Habitacion habitacion = habitacionRepository.buscarPorId(id);
         if (habitacion == null) {
             throw new IllegalArgumentException("Habitacion inexistente");
         }
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        Hotel hotel = hotelRepository.buscarPorId(0);
         if (hotel == null) {
             throw new IllegalArgumentException("Hotel inexistente");
         }

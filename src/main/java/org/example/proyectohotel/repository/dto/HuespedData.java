@@ -6,7 +6,6 @@ public class HuespedData {
     public String nombre;
     public String correo;
     public String telefono;
-    public Integer habitacionAsignadaId;
     public ArrayList<String> servicios;
     public String metodoDePago;
 }

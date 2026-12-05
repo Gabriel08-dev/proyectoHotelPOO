@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": 0,
+    "nombre": "Gabriel Huesped",
+    "correo": "gdasdas@gmail.com",
+    "telefono": "9600-2095",
+    "servicios": [
+      "MINIBAR",
+      "TRANSPORTE"
+    ],
+    "metodoDePago": "TRANSFERENCIA"
+  }
+]

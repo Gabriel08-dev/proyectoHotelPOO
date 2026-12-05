@@ -3,15 +3,18 @@ import org.example.proyectohotel.domain.entities.Estadia;
 import org.example.proyectohotel.domain.entities.Factura;
 import org.example.proyectohotel.repository.interfaces.EstadiaRepository;
 import org.example.proyectohotel.repository.interfaces.FacturaRepository;
+import org.example.proyectohotel.utils.IdGenerator.IdGenerator;
 
 import java.util.ArrayList;
 
 public class FacturaService {
     private final EstadiaRepository estadiaRepository;
     private final FacturaRepository facturaRepository;
-    public FacturaService(EstadiaRepository estadiaRepository, FacturaRepository facturaRepository) {
+    private final IdGenerator idGenerator;
+    public FacturaService(EstadiaRepository estadiaRepository, FacturaRepository facturaRepository, IdGenerator idGenerator) {
         this.estadiaRepository = estadiaRepository;
         this.facturaRepository = facturaRepository;
+        this.idGenerator = idGenerator;
     }
     public ArrayList<Factura> listar() {
         return facturaRepository.listar();
@@ -19,7 +22,7 @@ public class FacturaService {
     public Factura buscarPorId(int id) {
         return facturaRepository.buscarPorId(id) != null ? facturaRepository.buscarPorId(id) : null;
     }
-    public void generarFactura(int id, int idEstadia, String rtn, double descuentos) {
+    public void generarFactura( int idEstadia, String rtn, double descuentos) {
         Factura factura = new Factura();
         Estadia estadia = estadiaRepository.buscarPorId(idEstadia);
         for (Factura existente : facturaRepository.listar()) {
@@ -41,11 +44,7 @@ public class FacturaService {
         if (estadia.getHabitacion() == null || estadia.getHuesped() == null) {
             throw new IllegalStateException("La estadia no tiene sus relaciones completas");
         }
-        if (id >= 0) {
-            factura.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id invalido");
-        }
+        factura.setId(idGenerator.generarId());
         if (estadia.getHuesped().getNombre() != null) {
             if (!estadia.getHuesped().getNombre().isEmpty()) {
                 factura.setCliente(estadia.getHuesped().getNombre());

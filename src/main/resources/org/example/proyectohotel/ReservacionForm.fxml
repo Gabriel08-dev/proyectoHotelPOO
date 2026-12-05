@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="500.0" spacing="14.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyectohotel.controllers.ReservacionFormController">
+    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+    <Label fx:id="lblTitulo" text="Nueva reservación" />
+    <GridPane hgap="12.0" vgap="12.0">
+        <Label text="Huésped" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cmbHuesped" maxWidth="Infinity" promptText="Seleccionar huésped" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Habitación" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbHabitacion" maxWidth="Infinity" promptText="Seleccionar habitación" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="Fecha de entrada (est.)" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <DatePicker fx:id="dpCheckIn" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Label text="Fecha de salida (est.)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <DatePicker fx:id="dpCheckOut" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+    <HBox spacing="10.0">
+        <Button fx:id="btnGuardar" onAction="#guardarReservacion" text="Guardar reservación" />
+        <Button fx:id="btnCancelar" onAction="#cancelar" text="Cancelar" />
+    </HBox>
+</VBox>

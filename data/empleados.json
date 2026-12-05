@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": 0,
+    "nombre": "Gabriel Empleado",
+    "correo": "gabriel@gmail.com",
+    "hotelId": 0,
+    "telefono": "9600-2095",
+    "horasLaborales": 30,
+    "bono": 1000.0,
+    "salarioH": 987.0,
+    "tipoEmpleado": "ADMINISTRACION",
+    "habitacionesArregladas": 0,
+    "habitacionesLimpiadas": 0
+  }
+]

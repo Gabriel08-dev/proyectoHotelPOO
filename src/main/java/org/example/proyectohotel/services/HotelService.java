@@ -29,7 +29,7 @@ public class HotelService {
     public Hotel buscarPorId(int id) {
         return hotelRepository.buscarPorId(id) != null ? hotelRepository.buscarPorId(id) : null;
     }
-    public void crearHotel(int id, String nombre, String correo, String telefono, String direccion) {
+    public void crearHotel(String nombre, String correo, String telefono, String direccion) {
         Hotel hotel = new Hotel();
         ArrayList<Habitacion> habitaciones = habitacionRepository.listar();
         if (habitaciones != null) {
@@ -37,11 +37,7 @@ public class HotelService {
         } else {
             throw new IllegalArgumentException("Habitaciones nulas");
         }
-        if (id >= 0) {
-            hotel.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id invalido");
-        }
+        hotel.setId(0); //El sistema es single-tenant, por lo que solo puede administrar un hotel
         ArrayList<Huesped> huespedes = huespedRepository.listar();
         if (huespedes != null) {
             hotel.setHuespedes(huespedes);
@@ -98,8 +94,8 @@ public class HotelService {
         }
         hotelRepository.guardar(hotel);
     }
-    public void eliminarHotel(int id) {
-        Hotel hotel = hotelRepository.buscarPorId(id);
+    public void eliminarHotel() {
+        Hotel hotel = hotelRepository.buscarPorId(0);
         if (hotel == null) {
             throw new IllegalArgumentException("Hotel no encontrado");
         }
@@ -109,12 +105,12 @@ public class HotelService {
             );
         }
         for (Empleado empleado : empleadoRepository.listar()) {
-            if (empleado.getHotel() != null && empleado.getHotel().getId() == id) {
+            if (empleado.getHotel() != null && empleado.getHotel().getId() == 0) {
                 throw new IllegalStateException(
                         "No se puede eliminar un hotel que tiene empleados"
                 );
             }
         }
-        hotelRepository.eliminarPorId(id);
+        hotelRepository.eliminarPorId(0);
     }
 }

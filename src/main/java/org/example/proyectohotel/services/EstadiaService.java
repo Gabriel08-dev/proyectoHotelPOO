@@ -3,7 +3,9 @@ package org.example.proyectohotel.services;
 import org.example.proyectohotel.domain.entities.*;
 import org.example.proyectohotel.domain.enums.EstadoHabitacion;
 import org.example.proyectohotel.repository.interfaces.*;
+import org.example.proyectohotel.utils.IdGenerator.IdGenerator;
 
+import java.net.IDN;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -13,11 +15,13 @@ public class EstadiaService {
     private final EstadiaRepository estadiaRepository;
     private final ReservacionRepository reservacionRepository;
     private final HabitacionRepository habitacionRepository;
+    private final IdGenerator generator;
     public EstadiaService(EstadiaRepository estadiaRepository, ReservacionRepository reservacionRepository,
-                          HabitacionRepository habitacionRepository){
+                          HabitacionRepository habitacionRepository, IdGenerator generator){
         this.estadiaRepository = estadiaRepository;
         this.reservacionRepository = reservacionRepository;
         this.habitacionRepository = habitacionRepository;
+        this.generator = generator;
     }
     public Estadia buscarPorId(int id) {
         return estadiaRepository.buscarPorId(id) != null ? estadiaRepository.buscarPorId(id) : null;
@@ -25,19 +29,13 @@ public class EstadiaService {
     public ArrayList<Estadia> listar() {
         return estadiaRepository.listar();
     }
-    public void registrarCheckIn(int id, int hotelId, int habitacionId,
+    public void registrarCheckIn(int habitacionId,
                                  int huespedId, int reservacionId) {
-        if (id < 0) {
-            throw new IllegalArgumentException("Id invalido");
-        }
-        if (estadiaRepository.buscarPorId(id) != null) {
-            throw new IllegalArgumentException("Ya existe una estadia con ese ID");
-        }
         Reservacion reservacion = reservacionRepository.buscarPorId(reservacionId);
         if (reservacion == null) {
             throw new IllegalArgumentException("Reservacion inexistente");
         }
-        if (reservacion.getHotel().getId() != hotelId || reservacion.getHabitacion().getId() != habitacionId || reservacion.getHuesped().getId() != huespedId) {
+        if (reservacion.getHotel().getId() != 0 || reservacion.getHabitacion().getId() != habitacionId || reservacion.getHuesped().getId() != huespedId) {
             throw new IllegalArgumentException(
                     "Los datos no coinciden con la reservacion"
             );
@@ -51,7 +49,7 @@ public class EstadiaService {
             }
         }
         Estadia estadia = new Estadia();
-        estadia.setId(id);
+        estadia.setId(generator.generarId());
         estadia.setReserva(reservacion);
         estadia.setHotel(reservacion.getHotel());
         estadia.setHabitacion(reservacion.getHabitacion());

@@ -9,7 +9,6 @@ public class Huesped {
     private String nombre;
     private String correo;
     private String telefono;
-    private Habitacion habitacionAsignada;
     private ArrayList<Servicios> servicios = new ArrayList<Servicios>();
     private MetodosDePago metodoDePago;
     public int getId() {return id;}
@@ -20,8 +19,6 @@ public class Huesped {
     public void setCorreo(String correo) {this.correo = correo;}
     public String getTelefono() {return telefono;}
     public void setTelefono(String telefono) {this.telefono = telefono;}
-    public Habitacion getHabitacionAsignada() {return habitacionAsignada;}
-    public void setHabitacionAsignada(Habitacion habitacionAsignada) {this.habitacionAsignada = habitacionAsignada;}
     public ArrayList<Servicios> getServicios() {return servicios;}
     public void setServicios(ArrayList<Servicios> servicios) {this.servicios = servicios;}
     public MetodosDePago getMetodoDePago() {return metodoDePago;}

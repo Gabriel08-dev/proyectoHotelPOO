@@ -17,9 +17,6 @@ public class HuespedMapper {
         data.nombre = huesped.getNombre();
         data.correo = huesped.getCorreo();
         data.telefono = huesped.getTelefono();
-        if (huesped.getHabitacionAsignada() != null) {
-            data.habitacionAsignadaId = huesped.getHabitacionAsignada().getId();
-        }
         if (huesped.getMetodoDePago() != null) {
             data.metodoDePago = huesped.getMetodoDePago().name();
         }
@@ -39,9 +36,6 @@ public class HuespedMapper {
         huesped.setNombre(data.nombre);
         huesped.setCorreo(data.correo);
         huesped.setTelefono(data.telefono);
-        if (data.habitacionAsignadaId != null) {
-            huesped.setHabitacionAsignada(habitacionRepository.buscarPorId(data.habitacionAsignadaId));
-        }
         if (data.metodoDePago != null) {
             huesped.setMetodoDePago(
                     MetodosDePago.valueOf(data.metodoDePago)

@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": 0,
+    "cliente": "Gabriel Huesped",
+    "rtn": "08019023501627",
+    "checkIn": "2026-12-01",
+    "checkOut": "2026-12-05",
+    "totalNoches": 4,
+    "multas": 1000.0,
+    "precioNoche": 1208.0,
+    "descuentos": 0.0,
+    "subTotal": 4832.0,
+    "impuestos": 724.8,
+    "total": 6556.8,
+    "idEstadia": 0
+  }
+]

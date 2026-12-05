@@ -13,6 +13,7 @@ module org.example.proyectohotel {
     requires com.google.gson;
 
     opens org.example.proyectohotel.repository.dto to com.google.gson;
+    opens org.example.proyectohotel.controllers to javafx.fxml;
     opens org.example.proyectohotel to javafx.fxml;
     exports org.example.proyectohotel;
 }

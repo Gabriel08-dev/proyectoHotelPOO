@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": 0,
+    "hotelId": 0,
+    "checkIn": "2026-12-01",
+    "checkOut": "2026-12-05",
+    "habitacionId": 0,
+    "totalNoches": 4,
+    "excedioReserva": true,
+    "huespedId": 0,
+    "reservaId": 0,
+    "multas": 1000.0
+  }
+]

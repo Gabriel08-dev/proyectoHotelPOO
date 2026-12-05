@@ -5,6 +5,7 @@ import org.example.proyectohotel.domain.entities.Huesped;
 import org.example.proyectohotel.domain.entities.Reservacion;
 import org.example.proyectohotel.domain.enums.EstadoHabitacion;
 import org.example.proyectohotel.repository.interfaces.*;
+import org.example.proyectohotel.utils.IdGenerator.IdGenerator;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -15,12 +16,14 @@ public class ReservacionService {
     private final HotelRepository hotelRepository;
     private final HuespedRepository huespedRepository;
     private final HabitacionRepository habitacionRepository;
-
+    private final IdGenerator idGenerator;
     public ReservacionService(
             ReservacionRepository reservacionRepository,
             HotelRepository hotelRepository,
             HuespedRepository huespedRepository,
-            HabitacionRepository habitacionRepository) {
+            HabitacionRepository habitacionRepository,
+            IdGenerator idGenerator) {
+        this.idGenerator = idGenerator;
         this.reservacionRepository = reservacionRepository;
         this.hotelRepository = hotelRepository;
         this.habitacionRepository = habitacionRepository;
@@ -32,17 +35,10 @@ public class ReservacionService {
     public ArrayList<Reservacion> listar() {
         return reservacionRepository.listar();
     }
-    public void crearReservacion(int id, int idHotel, int idHuesped, int idHabitacion, LocalDate checkIn, LocalDate checkOut) {
+    public void crearReservacion( int idHuesped, int idHabitacion, LocalDate checkIn, LocalDate checkOut) {
         Reservacion reservacion = new Reservacion();
-        if (id >= 0) {
-            reservacion.setId(id);
-        } else {
-            throw new IllegalArgumentException("Id invalido");
-        }
-        if (reservacionRepository.buscarPorId(id) != null) {
-            throw new IllegalArgumentException("Ya existe una reservacion con ese ID");
-        }
-        Hotel hotel = hotelRepository.buscarPorId(idHotel);
+        reservacion.setId(idGenerator.generarId());
+        Hotel hotel = hotelRepository.buscarPorId(0);
         Huesped huesped = huespedRepository.buscarPorId(idHuesped);
         Habitacion habitacion = habitacionRepository.buscarPorId(idHabitacion);
         if(habitacion != null) {
